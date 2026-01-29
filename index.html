@@ -1,9 +1,750 @@
-<html><head>
-
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Tribuna - Demonstração</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: #1a3a5f;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .main-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #1a3a5f;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .article-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .article-item:last-child {
+            border-bottom: none;
+        }
+        
+        .article-subject {
+            color: #1a3a5f;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        
+        .article-title {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .article-text {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background-color: #e9e9e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+        }
+        
+        .ad-item {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .ad-title {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .ad-template {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .menu-section {
+            margin-bottom: 30px;
+        }
+        
+        .menu-item {
+            display: block;
+            padding: 8px 0;
+            color: #1a3a5f;
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .menu-item:hover {
+            color: #ff6b35;
+            text-decoration: underline;
+        }
+        
+        .menu-subitem {
+            padding-left: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .feature-tag {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        .feature-tag.off {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
-  
-  <body>
-  <h1>testando</h1>
-  </body>
+<body>
+    <header>
+        <h1 id="site-name">A Tribuna</h1>
+        <div class="subtitle" id="site-description">Demonstração baseada no JSON fornecido</div>
+    </header>
+    
+    <div class="container">
+        <main class="main-content">
+            <h2 class="section-title">Matérias (em itálico)</h2>
+            <div id="articles-container">
+                <!-- Artigos serão inseridos aqui pelo JavaScript -->
+            </div>
+            
+            <h2 class="section-title">Anúncios (em negrito)</h2>
+            <div id="ads-container">
+                <!-- Anúncios serão inseridos aqui pelo JavaScript -->
+            </div>
+        </main>
+        
+        <aside class="sidebar">
+            <h2 class="section-title">Menu Principal</h2>
+            <div id="menu-container">
+                <!-- Menu será inserido aqui pelo JavaScript -->
+            </div>
+            
+            <h2 class="section-title">Funcionalidades Ativas</h2>
+            <div class="features" id="features-container">
+                <!-- Features serão inseridas aqui pelo JavaScript -->
+            </div>
+        </aside>
+    </div>
+    
+    <footer>
+        <p>Site de demonstração criado para visualização do JSON</p>
+        <p>Dados consumidos de: <span id="site-domain">https://localhost:8080</span></p>
+    </footer>
 
+    <script>
+        // JSON fornecido
+        const siteData = {
+  "id" : "policy:2.843",
+  "_type": "com.atex.gong.site.structure.PageBean",
+          "adManagerId": "",
+    "refresh": "refresh30",
+    "name": "A Tribuna",
+    "mainColor": "",
+    "pageKeywords": "",
+    "pageMetadata": "",
+    "facebookAppId": "",
+    "facebookPageId": "",
+    "twitterContentCreator": "",
+    "twitterSiteCreator": "",
+      "featureToggleMostRead": false,
+    "featureTogglePaywall": false,
+    "featureToggleCapinha": false,
+    "featureToggleSitemap": false,
+    "featureToggleEditorialComment": false,
+    "featureToggleEnableLogs": false,
+    "featureToggleAdManager": true,
+    "featureToggleAdsEnabled": true,
+    "featureToggleAdsFull": true,
+    "featureToggleTaboola": true,
+    "featureToggleTeads": false,
+    "featureTogglePremium": false,
+    "featureToggleBannerAnchor": true,
+    "featureToggleBannerFloater": true,
+    "featureToggleTruVid": true,
+    "featureToggleBannerHeader": true,
+      "pageTemplate": "",
+    "pageTitle": "",
+    "siteDomain": "https:\/\/localhost:8080",
+      "pathSegment": "a-tribuna",
+    "parentPath": "http:\/\/172.22.55.175:8080",
+  "feeds": [],
+  "stylesheets": [],
+"menuSide": 
+                              {"menuRoot":[{"subMenus":[{"name":"Bertioga","url":"/cidades/bertioga"},{"name":"Notícias","url":"/noticias"},{"name":"Opinião","url":"/opiniao"},{"name":"Esportes","url":"/esportes"}],"name":"Conteúdo Patrocinado","url":"/conteudo-patrocinado"},{"subMenus":[],"name":"Luiz Alca","url":"/luiz-alca"},{"subMenus":[{"name":"Opinião","url":"/opiniao"},{"name":"Conteúdo Patrocinado","url":"/conteudo-patrocinado"}],"name":"Variedades","url":"/variedades"},{"subMenus":[],"name":"Notícias","url":"/noticias"}]}        
+      ,
+"menuTop": 
+                              {"menuRoot":[{"subMenus":[{"name":"Bertioga","url":"/cidades/bertioga"},{"name":"Notícias","url":"/noticias"},{"name":"Opinião","url":"/opiniao"},{"name":"Esportes","url":"/esportes"}],"name":"Conteúdo Patrocinado","url":"/conteudo-patrocinado"},{"subMenus":[],"name":"Luiz Alca","url":"/luiz-alca"},{"subMenus":[{"name":"Opinião","url":"/opiniao"},{"name":"Conteúdo Patrocinado","url":"/conteudo-patrocinado"}],"name":"Variedades","url":"/variedades"},{"subMenus":[],"name":"Notícias","url":"/noticias"}]}        
+      ,
+  "columnistImage": [],
+  
+          "pageType" : "dep",
+          "p1g1slot1list": [      {
+  "id" : "policy:7.214",
+  "_type": "com.atex.standard.component.ComponentBean",
+        "cnpj": "",
+  "companyName": "",
+  "legalAdsType": "",
+  "link": "",
+  "inputTemplate": "br.com.atex.templates.pageblockComponent.it",
+  "slotTemplate": "adHeader",
+  "slotTemplateCode": " adHeader adHeader",
+  "slotTemplateColor": "",
+  "slotTemplateIcon": "",
+  "slotTemplateLayout": "",
+  "target": false,
+  "title": "adHeader",
+  "publishingTime": 1769653945000,
+  "publishingDate": "Wed Jan 28 23:32:25 BRT 2026",
+  "alternativeCaptions": []
+}      ,      
+{
+  "id" : "policy:7.134",
+  "parentCid" : "2.843",
+  "_type": "com.atex.standard.pageblock.PageblockBean",
+          "title": "talsquinho",
+      "slotTemplate": "",
+    "slotBlockTemplate": "blockHeadline50",
+    "slotTemplateColor": "",
+      "slotLeftTitleValue": "+ Artigos",
+    "slotCenterTitleValue": "+ Lidas AT",
+    "slotRightTitleValue": "",
+      "slotLeftTitleLink": "",
+    "slotCenterTitleLink": "",
+    "slotRightTitleLink": "",
+      "slotLeftTitleEnabled": true,
+    "slotCenterTitleEnabled": true,
+    "slotRightTitleEnabled": false,
+      "slotLeftMobileEnabled": "true",
+    "slotCenterMobileEnabled": "true",
+    "slotRightMobileEnabled": "true",
+      "slotLeftComponent": "",
+    "slotCenterComponent": "",
+    "slotRightComponent": "",
+      "slotLeftPagination": "false",
+    "slotCenterPagination": "false",
+    "slotRightPagination": "false",
+      "slotLeftReadMoreEnabled": false,
+    "slotCenterReadMoreEnabled": false,
+    "slotRightReadMoreEnabled": false,
+      "slotLeftReadMoreLink": "\/?page=2",
+    "slotCenterReadMoreLink": "",
+    "slotRightReadMoreLink": "",
+      "slotLeftReadMoreTitle": "Ver mais",
+    "slotCenterReadMoreTitle": "",
+    "slotRightReadMoreTitle": "",
+    "slotMainStartAtPosition": "",
+    "slotLeftStartAtPosition": "",
+    "slotCenterStartAtPosition": "",
+    "slotRightStartAtPosition": "",
+      "slotLeftTeaserBgColor": "",
+    "slotCenterTeaserBgColor": "",
+    "slotRightTeaserBgColor": "",
+      "slotLeftTeaserColor": "",
+    "slotCenterTeaserColor": "",
+    "slotRightTeaserColor": "",
+      "slotLeftIconValue": "",
+    "slotCenterIconValue": "",
+    "slotRightIconValue": "",
+      "slotLeftTeaserValue": "",
+    "slotCenterTeaserValue": "",
+    "slotRightTeaserValue": "",
+      "slotLeftOrderValue": "false",
+    "slotCenterOrderValue": "false",
+    "slotRightOrderValue": "false",
+      "slotMainTitleValue": "Arminda Augusto",
+    "slotMainTitleLink": "",
+    "slotMainTitleEnabled": false,
+    "slotMainReadMoreLink": "\/?page=2",
+    "slotMainReadMoreTitle": "Ver mais editais",
+    "slotMainTeaserColor": "",
+    "slotAutoLeftElements": [
+          {
+  "_type": "com.atex.plugins.teaser.TeaserBean",
+  "id" : "policy:7.216",
+        "name": "Este é um exemplo de \"texto\" , feito apenas para completar exatamente cento e um caracteres. Talsquinho Talsquinho cd",
+    "subject": "Praia Grande",
+    "text": "",
+    "image": {
+      "id":"policy:1.254",
+      "type":"com.atex.standard.image.ImageContentDataBean",
+      "version":"policy:1.254:1768101040",
+      "byline":"",
+      "caption":"",
+      "url":"/image/policy:1.254:1768101040/image.jpg?"
+    },
+      "teaserableContentId": "policy:1.124",
+    "contentPath": "\/cidades\/praia-grande\/este-e-um-exemplo-de-texto-feito-apenas-para-completar-exatamente-cento-e-um-caracteres-talsquinho-talsquinho-cd-1.124",
+    "isShowImage": true,
+    "relatedList": []
+  }
+            ],
+  "slotAutoCenterElements": [
+          {
+  "_type": "com.atex.plugins.teaser.TeaserBean",
+  "id" : "policy:7.217",
+        "name": "'Very serious': Chinese government releases corruption report",
+    "subject": "Variedades",
+    "text": "A report by the Chinese government states corruption is \"very serious\". Officials, it says, have investigated over 240,000 cases in the past seven years including bribery and embezzlement.",
+    "image": {
+      "id":"policy:1.157",
+      "type":"com.atex.standard.image.ImageContentDataBean",
+      "version":"policy:1.157:1713152370",
+      "byline":"Dave Wong (https:\/\/www.flickr.com\/people\/dawvon\/)",
+      "caption":"The skyline of Shanghai, China.",
+      "url":"/image/policy:1.157:1713152370/image.jpg?"
+    },
+      "teaserableContentId": "policy:1.156",
+    "contentPath": "\/variedades\/very-serious-chinese-government-releases-corruption-report-1.156",
+    "isShowImage": true,
+    "relatedList": []
+  }
+            ],
+  "slotAutoRightElements": [],
+    "slotManualTopLeft": [],
+  "slotManualTopCenter": [],
+  "slotManualTopRight": [],
+    "slotManualBottomLeft": [],
+  "slotManualBottomCenter": [],
+  "slotManualBottomRight": [],
+    "slotManualExtra": [],
+  "slotManualExtraTop": []
+}      ,      {
+  "id" : "policy:7.213",
+  "_type": "com.atex.standard.component.ComponentBean",
+        "cnpj": "",
+  "companyName": "",
+  "legalAdsType": "",
+  "link": "",
+  "inputTemplate": "br.com.atex.templates.pageblockComponent.it",
+  "slotTemplate": "adFloater",
+  "slotTemplateCode": "adFloater adFloater adFloater",
+  "slotTemplateColor": "",
+  "slotTemplateIcon": "",
+  "slotTemplateLayout": "",
+  "target": false,
+  "title": "adFloater",
+  "publishingTime": 1769653936000,
+  "publishingDate": "Wed Jan 28 23:32:16 BRT 2026",
+  "alternativeCaptions": []
+}      ,      {
+  "id" : "policy:7.212",
+  "_type": "com.atex.standard.component.ComponentBean",
+        "cnpj": "",
+  "companyName": "",
+  "legalAdsType": "",
+  "link": "",
+  "inputTemplate": "br.com.atex.templates.pageblockComponent.it",
+  "slotTemplate": "adAncora",
+  "slotTemplateCode": "adAncora adAncora",
+  "slotTemplateColor": "",
+  "slotTemplateIcon": "",
+  "slotTemplateLayout": "",
+  "target": false,
+  "title": "adAncora",
+  "publishingTime": 1769653927000,
+  "publishingDate": "Wed Jan 28 23:32:07 BRT 2026",
+  "alternativeCaptions": []
+}      ,      
+{
+  "id" : "policy:7.218",
+  "parentCid" : "2.843",
+  "_type": "com.atex.standard.pageblock.PageblockBean",
+          "title": "destque",
+      "slotTemplate": "",
+    "slotBlockTemplate": "blockFeatured100",
+    "slotTemplateColor": "",
+      "slotLeftTitleValue": "",
+    "slotCenterTitleValue": "",
+    "slotRightTitleValue": "",
+      "slotLeftTitleLink": "",
+    "slotCenterTitleLink": "",
+    "slotRightTitleLink": "",
+      "slotLeftTitleEnabled": false,
+    "slotCenterTitleEnabled": false,
+    "slotRightTitleEnabled": false,
+      "slotLeftMobileEnabled": "true",
+    "slotCenterMobileEnabled": "true",
+    "slotRightMobileEnabled": "true",
+      "slotLeftComponent": "",
+    "slotCenterComponent": "",
+    "slotRightComponent": "",
+      "slotLeftPagination": "false",
+    "slotCenterPagination": "false",
+    "slotRightPagination": "false",
+      "slotLeftReadMoreEnabled": false,
+    "slotCenterReadMoreEnabled": false,
+    "slotRightReadMoreEnabled": false,
+      "slotLeftReadMoreLink": "",
+    "slotCenterReadMoreLink": "",
+    "slotRightReadMoreLink": "",
+      "slotLeftReadMoreTitle": "",
+    "slotCenterReadMoreTitle": "",
+    "slotRightReadMoreTitle": "",
+    "slotMainStartAtPosition": "",
+    "slotLeftStartAtPosition": "",
+    "slotCenterStartAtPosition": "",
+    "slotRightStartAtPosition": "",
+      "slotLeftTeaserBgColor": "",
+    "slotCenterTeaserBgColor": "",
+    "slotRightTeaserBgColor": "",
+      "slotLeftTeaserColor": "",
+    "slotCenterTeaserColor": "",
+    "slotRightTeaserColor": "",
+      "slotLeftIconValue": "",
+    "slotCenterIconValue": "",
+    "slotRightIconValue": "",
+      "slotLeftTeaserValue": "",
+    "slotCenterTeaserValue": "",
+    "slotRightTeaserValue": "",
+      "slotLeftOrderValue": "false",
+    "slotCenterOrderValue": "false",
+    "slotRightOrderValue": "false",
+      "slotMainTitleValue": "",
+    "slotMainTitleLink": "",
+    "slotMainTitleEnabled": false,
+    "slotMainReadMoreLink": "",
+    "slotMainReadMoreTitle": "",
+    "slotMainTeaserColor": "",
+    "slotAutoLeftElements": [
+          {
+  "_type": "com.atex.plugins.teaser.TeaserBean",
+  "id" : "policy:7.222",
+        "name": "Scientists find ancient solar system in Milky Way galaxy",
+    "subject": "Cidades",
+    "text": "Astronomers reported on Tuesday in The Astrophysical Journal they have found an ancient solar system with several Earth-like planets.",
+    "image": {
+      "id":"policy:1.140",
+      "type":"com.atex.standard.image.ImageContentDataBean",
+      "version":"policy:1.140:1713152369",
+      "byline":"NASA",
+      "caption":"Artist's concept of a rocky exoplanet (Kepler-37b).",
+      "url":"/image/policy:1.140:1713152369/image.jpg?"
+    },
+      "teaserableContentId": "policy:1.139",
+    "contentPath": "\/cidades\/scientists-find-ancient-solar-system-in-milky-way-galaxy-1.139",
+    "isShowImage": true,
+    "relatedList": []
+  }
+      ,          {
+  "_type": "com.atex.plugins.teaser.TeaserBean",
+  "id" : "policy:7.221",
+        "name": "FC Barcelona defeats AS Roma 3-0 to win Joan Gamper Trophy",
+    "subject": "Luiz Alca",
+    "text": "On Wednesday, Catalonia-based football club FC Barcelona defeated Rome-based Italian Serie A football club A.S. Roma 3–0 in the 2015 Joan Gamper Trophy played in Camp Nou stadium, Barcelona.",
+    "image": {
+      "id":"policy:1.146",
+      "type":"com.atex.standard.image.ImageContentDataBean",
+      "version":"policy:1.146:1713152369",
+      "byline":"Gabrielcorbachobermejo",
+      "caption":"Swiss-born Croatian footballer Ivan Rakitic playing for Sevilla FC in La Liga",
+      "url":"/image/policy:1.146:1713152369/image.jpg?"
+    },
+      "teaserableContentId": "policy:1.145",
+    "contentPath": "\/luiz-alca\/fc-barcelona-defeats-as-roma-3-0-to-win-joan-gamper-trophy-1.145",
+    "isShowImage": true,
+    "relatedList": []
+  }
+      ,          {
+  "_type": "com.atex.plugins.teaser.TeaserBean",
+  "id" : "policy:7.220",
+        "name": "Many horses in Sweden lack passport",
+    "subject": "Notícias",
+    "text": "Beginning in 2006, all horses in the EU will be required to have passports, according to new rules from the European Union. Two thirds of all horses in Sweden are estimated to not have passports, Britta Lundström at the Swedish Ministry of Agriculture (Jordbruksverket) told news agency TT.",
+    "image": {
+      "id":"policy:1.152",
+      "type":"com.atex.standard.image.ImageContentDataBean",
+      "version":"policy:1.152:1713152370",
+      "byline":"Wikinews",
+      "caption":"A dun horse, note dark ear tips, sootiness on face and white guard hairs on outside of dark mane.",
+      "url":"/image/policy:1.152:1713152370/image.jpg?"
+    },
+      "teaserableContentId": "policy:1.141",
+    "contentPath": "\/noticias\/many-horses-in-sweden-lack-passport-1.141",
+    "isShowImage": true,
+    "relatedList": []
+  }
+            ],
+  "slotAutoCenterElements": [],
+  "slotAutoRightElements": [],
+    "slotManualTopLeft": [],
+  "slotManualTopCenter": [],
+  "slotManualTopRight": [],
+    "slotManualBottomLeft": [],
+  "slotManualBottomCenter": [],
+  "slotManualBottomRight": [],
+    "slotManualExtra": [],
+  "slotManualExtraTop": []
+}      ],
+  "ads": [
+  {
+    "id": "policy:7.214",
+    "name": "adHeader",
+    "slotTemplate": "adHeader",
+    "slotTemplateCode": " adHeader adHeader"
+  },
+  {
+    "id": "policy:7.213",
+    "name": "adFloater",
+    "slotTemplate": "adFloater",
+    "slotTemplateCode": "adFloater adFloater adFloater"
+  },
+  {
+    "id": "policy:7.212",
+    "name": "adAncora",
+    "slotTemplate": "adAncora",
+    "slotTemplateCode": "adAncora adAncora"
+  }
+]
+};
+
+        // Função para extrair todas as matérias (teasers) do JSON
+        function extractArticles() {
+            const articles = [];
+            
+            // Percorrer p1g1slot1list para encontrar teasers
+            siteData.p1g1slot1list.forEach(item => {
+                if (item._type === "com.atex.standard.pageblock.PageblockBean") {
+                    // Verificar cada slot que pode conter teasers
+                    const slots = [
+                        'slotAutoLeftElements',
+                        'slotAutoCenterElements', 
+                        'slotAutoRightElements',
+                        'slotManualTopLeft',
+                        'slotManualTopCenter',
+                        'slotManualTopRight',
+                        'slotManualBottomLeft',
+                        'slotManualBottomCenter',
+                        'slotManualBottomRight',
+                        'slotManualExtra',
+                        'slotManualExtraTop'
+                    ];
+                    
+                    slots.forEach(slot => {
+                        if (item[slot] && Array.isArray(item[slot])) {
+                            item[slot].forEach(element => {
+                                if (element._type === "com.atex.plugins.teaser.TeaserBean") {
+                                    articles.push(element);
+                                }
+                            });
+                        }
+                    });
+                }
+            });
+            
+            return articles;
+        }
+
+        // Função para renderizar as matérias
+        function renderArticles() {
+            const articles = extractArticles();
+            const container = document.getElementById('articles-container');
+            
+            if (articles.length === 0) {
+                container.innerHTML = '<p>Nenhuma matéria encontrada no JSON.</p>';
+                return;
+            }
+            
+            let html = '';
+            articles.forEach(article => {
+                html += `
+                <div class="article-item">
+                    <div class="article-subject">${article.subject || 'Sem categoria'}</div>
+                    <div class="article-title">${article.name || 'Sem título'}</div>
+                    ${article.text ? `<div class="article-text">${article.text}</div>` : ''}
+                    ${article.image ? `<div class="article-image">Imagem: ${article.image.caption || article.image.byline || 'Imagem da matéria'}</div>` : ''}
+                    <div class="article-meta">ID: ${article.id}</div>
+                </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Função para renderizar os anúncios
+        function renderAds() {
+            const ads = siteData.ads || [];
+            const container = document.getElementById('ads-container');
+            
+            if (ads.length === 0) {
+                container.innerHTML = '<p>Nenhum anúncio encontrado no JSON.</p>';
+                return;
+            }
+            
+            let html = '';
+            ads.forEach(ad => {
+                html += `
+                <div class="ad-item">
+                    <div class="ad-title">${ad.name || 'Anúncio sem nome'}</div>
+                    <div class="ad-template">Template: ${ad.slotTemplate || 'Sem template'}</div>
+                    <div class="ad-template">Código: ${ad.slotTemplateCode || 'Sem código'}</div>
+                    <div class="ad-meta">ID: ${ad.id}</div>
+                </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Função para renderizar o menu
+        function renderMenu() {
+            const menuData = siteData.menuTop || siteData.menuSide;
+            const container = document.getElementById('menu-container');
+            
+            if (!menuData || !menuData.menuRoot) {
+                container.innerHTML = '<p>Nenhum menu encontrado no JSON.</p>';
+                return;
+            }
+            
+            let html = '';
+            menuData.menuRoot.forEach(menuItem => {
+                html += `<a href="${menuItem.url || '#'}" class="menu-item">${menuItem.name || 'Item sem nome'}</a>`;
+                
+                if (menuItem.subMenus && menuItem.subMenus.length > 0) {
+                    menuItem.subMenus.forEach(subItem => {
+                        html += `<a href="${subItem.url || '#'}" class="menu-item menu-subitem">${subItem.name || 'Subitem sem nome'}</a>`;
+                    });
+                }
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Função para renderizar as features
+        function renderFeatures() {
+            const container = document.getElementById('features-container');
+            let html = '';
+            
+            // Lista de features do JSON
+            const featureKeys = Object.keys(siteData).filter(key => key.startsWith('featureToggle'));
+            
+            featureKeys.forEach(key => {
+                const isActive = siteData[key];
+                const featureName = key.replace('featureToggle', '').replace(/([A-Z])/g, ' $1').trim();
+                
+                html += `<span class="feature-tag ${isActive ? '' : 'off'}">${featureName}: ${isActive ? 'ON' : 'OFF'}</span>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Função para inicializar a página
+        function initPage() {
+            // Atualizar informações do site
+            document.getElementById('site-name').textContent = siteData.name || 'Site sem nome';
+            document.getElementById('site-domain').textContent = siteData.siteDomain || 'Domínio não informado';
+            
+            // Renderizar os componentes
+            renderArticles();
+            renderAds();
+            renderMenu();
+            renderFeatures();
+            
+            console.log('Site carregado com sucesso!');
+            console.log('Total de matérias encontradas:', extractArticles().length);
+            console.log('Total de anúncios encontrados:', (siteData.ads || []).length);
+        }
+
+        // Inicializar a página quando o DOM estiver carregado
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
 </html>
